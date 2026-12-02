@@ -1,3 +1,4 @@
+import { Box, Typography, Divider } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import WorkIcon from "@mui/icons-material/Work";
@@ -11,225 +12,144 @@ import DirectionsBoatFilledIcon from "@mui/icons-material/DirectionsBoatFilled";
 
 function WhyChooseUs() {
   return (
-    <section className="w-full min-h-screen">
-      <div className="flex flex-col min-h-[650px] w-full md:flex-row mt-10">
-        {/* Left */}
-        <div className="w-full md:w-1/2 text-xl px-8 md:px-16 md:flex md:flex-col lg:px-20 lg:mt-10 ">
-          <h5 className="text-blue-600 font-bold uppercase">Why Choose Us</h5>
-          <hr className="mt-2 w-[35px] border-blue-600" />
-          <h2 className="text- font-bold leading-tight md:text-4xl lg:text-3xl mt-3">
-            Your trusted{" "}
-            <span className="text-blue-600"> logistic partner</span>
-          </h2>
-          <p className="mt-3 text-sm leading-6 md:text-base opacity-80">
-            Our main goal is to provide the best logistics solution that not
-            only optimizes costs but also ensures full control over every stage
-            of the process, guaranteeing reliable delivery.
-          </p>
-          <div className="flex flex-row gap-3 mt-5">
-            <SpeedIcon
-              className="text-blue-500 bg-blue-100 rounded-full p-1"
-              sx={{ fontSize: 30 }}
-            />
-
-            <p className="opacity-80">
-              <span className="font-bold">Speed and flexibility:</span> In the
-              fast-moving world of modern business, every minute counts - we
-              know speed and flexibility are key to our clients' success.
-            </p>
-          </div>
-          <div className="flex flex-row  gap-3 mt-5">
-            <LocationOnIcon
-              className="text-blue-500 bg-blue-100  rounded-full p-1"
-              sx={{ fontSize: 30 }}
-            />
-            <p className="opacity-80">
-              <span className="font-bold">Reach:</span> Our deliveries cover a
-              wide range of destinations, ensuring seamless service even in
-              remote and hard-to-reach areas.
-            </p>
-          </div>
-          <div className="flex flex-row  gap-3 mt-7">
-            <WorkIcon
-              className="text-blue-500 bg-blue-100  rounded-full p-1"
-              sx={{ fontSize: 30 }}
-            />
-            <p className="opacity-80">
-              <span className="font-bold">Professional approach:</span> We
-              guarantee high service standards and full security during
-              transport; every stage of the process is carried out with
-              attention to detail.
-            </p>
-          </div>
-          <div className="flex flex-row  gap-3 mt-5">
-            <QueryStatsIcon
-              className="text-blue-500 bg-blue-100  rounded-full p-1"
-              sx={{ fontSize: 30 }}
-            />
-            <p className="opacity-80">
-              <span className="font-bold">Efficiency: </span> Through strategic
-              organisation and process optimisation, we offer cost-effective
-              solutions that raise productivity and cut unnecessary expense.
-            </p>
-          </div>
-        </div>
-
-        {/* Right */}
-        <div className="w-full mt-5 px-5 md:w-1/2 xl:w-1/2 ">
-          {/* Image */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-1 ">
-            <div className="relative min-h-[350px] flex items-center">
-              <Image
-                src="/5-1/girl.png"
-                alt="Girl"
-                loading="eager"
-                fill
-                // sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+    <Box
+      component="section"
+      sx={{
+        minHeight: "100vh",
+        backgroundColor: "#FFFFFF",
+        width: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <Box
+        sx={{
+          maxWidth: "1500px",
+          width: "100%",
+          mx: "auto",
+          px: 5,
+          display: "flex",
+          marginTop: 20,
+          gap: 5,
+          flexDirection: { xs: "column", md: "row" },
+        }}
+      >
+        {/* Left Side */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            width: { xs: "100%", md: "50%" },
+          }}
+        >
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 700,
+              fontSize: "15px",
+              mb: 1,
+              textTransform: "uppercase",
+              color: "#265DFB",
+              letterSpacing: "1px",
+            }}
+          >
+            Why choose us
+          </Typography>
+          <Divider
+            sx={{ borderColor: "#265DFB", borderWidth: "1px", width: "60px" }}
+          />
+          <Typography sx={{ fontWeight: 700, fontSize: "34px", mt: 2 }}>
+            Your trusted
+            <Box component="span" sx={{ ml: 2, color: "#2962FF" }}>
+              logistics partner
+            </Box>
+          </Typography>
+          <Typography sx={{ opacity: 0.7, mt: 2 }}>
+            Our core goal is to offer the best logistics solution - one that not
+            only optimises costs but also gives full control over every stage of
+            the process, guaranteeing reliable delivery.
+          </Typography>
+          <Box sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 3 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <SpeedIcon
+                sx={{
+                  color: "#2962FF",
+                  fontSize: "40px",
+                  backgroundColor: "#E3F2FD",
+                  borderRadius: "50%",
+                  p: 1,
+                }}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-10 bg-blue-600/30"
+              <Typography sx={{ opacity: 0.8 }}>
+                <Box component="span" sx={{ fontWeight: 700, mr: 1 }}>
+                  Fast Delivery:
+                </Box>
+                In the fast-moving world of modern business, every minute counts
+                - we know speed and flexibility are key to our clients' success.
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <LocationOnIcon
+                sx={{
+                  color: "#2962FF",
+                  fontSize: "40px",
+                  backgroundColor: "#E3F2FD",
+                  borderRadius: "50%",
+                  p: 1,
+                }}
               />
-              <div className="relative z-20 flex flex-col  gap-2 p-4">
-                <TrendingUpIcon
-                  aria-hidden="true"
-                  className="relative z-20"
-                  sx={{
-                    color: "white",
-                    fontSize: 44,
-                    backgroundColor: "black",
-                    borderRadius: "50%",
-                    padding: 1,
-                    mb: 3,
-                  }}
-                />
-                <h3 className="relative z-20 text-white uppercase font-bold text-xl">
-                  Career Development
-                </h3>
-                <p className="text-white text-sm leading-6 relative z-20 font-bold">
-                  We create an environment where everyone has a chance to
-                  develop their potential.
-                </p>
-                <Link href="#" className="absolute top-1/1 z-30 text-white">
-                  Read more
-                </Link>
-              </div>
-            </div>
-            <div className="relative min-h-[350px] flex items-center">
-              <Image
-                src="/5-1/vsCode.png"
-                alt="VS Code"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+              <Typography sx={{ opacity: 0.8 }}>
+                <Box component="span" sx={{ fontWeight: 700, mr: 1 }}>
+                  Reach:
+                </Box>
+                Our deliveries cover a wide range of destinations, ensuring
+                seamless service even in remote and hard-to-reach areas.
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <WorkIcon
+                sx={{
+                  color: "#2962FF",
+                  fontSize: "40px",
+                  backgroundColor: "#E3F2FD",
+                  borderRadius: "50%",
+                  p: 1,
+                }}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-10 bg-blue-600/30"
+              <Typography sx={{ opacity: 0.8 }}>
+                <Box component="span" sx={{ fontWeight: 700, mr: 1 }}>
+                  Professional approach:
+                </Box>
+                We guarantee high service standards and full security during
+                transport; every stage of the process is carried out with
+                attention to detail.
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <QueryStatsIcon
+                sx={{
+                  color: "#2962FF",
+                  fontSize: "40px",
+                  backgroundColor: "#E3F2FD",
+                  borderRadius: "50%",
+                  p: 1,
+                }}
               />
-              <div className="relative z-20 flex flex-col gap-2 p-4">
-                <RocketLaunchIcon
-                  className="relative z-20"
-                  sx={{
-                    color: "white",
-                    fontSize: 44,
-                    backgroundColor: "black",
-                    borderRadius: "50%",
-                    padding: 1,
-                    mb: 3,
-                  }}
-                />
-                <h3 className="relative z-20 text-white uppercase font-bold text-xl">
-                  Technologies
-                </h3>
-                <p className="text-white text-sm leading-6 relative z-20  font-bold">
-                  We implement state-of-the-art technologies to optimize our
-                  logistics services.
-                </p>
-                <Link href="#" className="absolute top-1/1 z-30 text-white">
-                  Read more
-                </Link>
-              </div>
-            </div>
-            <div className="relative min-h-[350px] flex items-center">
-              <Image
-                src="/5-1/green-logistic.png"
-                alt="Green Logistic"
-                fill
-                loading="eager"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-10 bg-black/10"
-              />
-              <div className="relative z-20 flex flex-col gap-2 p-4">
-                <DirectionsBoatFilledIcon
-                  className="relative z-20"
-                  sx={{
-                    color: "white",
-                    fontSize: 44,
-                    backgroundColor: "black",
-                    borderRadius: "50%",
-                    padding: 1,
-                    mb: 3,
-                  }}
-                />
-                <h3 className="relative z-20 text-white uppercase font-bold text-xl">
-                  Green Logistics
-                </h3>
-                <p className="text-white text-sm leading-6 relative z-20  font-bold">
-                  We are committed to sustainable logistics, using
-                  environmentally friendly methods.
-                </p>
-                <Link href="#" className="absolute top-1/1 z-30 text-white">
-                  Read more
-                </Link>
-              </div>
-            </div>
-            <div className="relative min-h-[350px] flex items-center">
-              <Image
-                src="/5-1/education.png"
-                alt="Education"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-top object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-10 bg-black/10"
-              />
-              <div className="relative z-20 flex flex-col gap-2 p-4">
-                <SchoolIcon
-                  className="relative z-20"
-                  sx={{
-                    color: "white",
-                    fontSize: 44,
-                    backgroundColor: "black",
-                    borderRadius: "50%",
-                    padding: 1,
-                    mb: 3,
-                  }}
-                />
-                <h3 className="relative z-20 text-white uppercase font-bold text-xl">
-                  Academy
-                </h3>
-                <p className="text-white text-sm leading-6 relative z-20  font-bold">
-                  Academy A platform created to support the professional
-                  development of the team.
-                </p>
-                <Link href="#" className="absolute top-1/1 z-30 text-white">
-                  Read more
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+              <Typography sx={{ opacity: 0.8 }}>
+                <Box component="span" sx={{ fontWeight: 700, mr: 1 }}>
+                  Efficiency:
+                </Box>
+                Through strategic organisation and process optimisation, we
+                offer cost-effective solutions that raise productivity and cut
+                unnecessary expense.
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+        {/* Right Side*/}
+        <Box></Box>
+      </Box>
+    </Box>
   );
 }
-
 export default WhyChooseUs;

@@ -1,257 +1,650 @@
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import FinancialResults from "./charts/FinancialResults";
-import Image from "next/image";
-import Link from "next/link";
-import { Inter } from "next/font/google";
+import { Typography, Box, Divider, Button } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
+import FinancialResults from "./charts/FinancialResults";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import Link from "next/link";
+import railTransport from "../public/railTransport-image.png";
+
 function RailTransport1() {
   return (
-    <section className="bg-white mt-16 ">
-      <div className="flex flex-col  md:w-full md:gap-5 px-1 md:px-20 lg:flex lg:flex-row ">
-        {/* Left Column */}
-        <div className="flex px-2 flex-col py-5  ">
-          <h2 className="text-sm font-bold mb-4 text-blue-600 ">
-            RAIL TRANSPORT
-            <hr className="border-blue-600 w-[35px]  mt-2" />
-          </h2>
-          <h5 className="text-2xl text-black/80 font-bold">
+    <Box
+      component="section"
+      sx={{
+        minHeight: "100vh",
+        backgroundColor: "#FFFFFF",
+        width: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <Box
+        sx={{
+          maxWidth: "1500px",
+          width: "100%",
+          mx: "auto",
+          px: 5,
+          display: "flex",
+          marginTop: 10,
+          alignItems: "stretch",
+          gap: 3,
+          flexDirection: { xs: "column", md: "row" },
+        }}
+      >
+        {/* Left Side*/}
+        <Box sx={{ mt: 0, flex: 1, minWidth: 0 }}>
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 700,
+              fontSize: "16px",
+              mb: 1,
+              textTransform: "uppercase",
+              color: "#265DFB",
+              letterSpacing: "1px",
+            }}
+          >
+            Rail Transport
+          </Typography>
+          <Divider
+            sx={{ borderColor: "#265DFB", borderWidth: "1px", width: "60px" }}
+          />
+          <Typography sx={{ fontWeight: 700, fontSize: "30px", mt: 3 }}>
             Global{" "}
-            <span className="font-bold text-blue-600">logistics network</span>
-          </h5>
-          <p className="text-black/80 mt-5">
+            <Box component="span" sx={{ color: "#265DFB" }}>
+              logistics network
+            </Box>
+          </Typography>
+          <Typography sx={{ mt: 2, opacity: 0.8 }}>
             We operate an impressive fleet of locomotives and wagons across
-            multiple strategic <br /> terminals with international licensing.
-          </p>
-          <article className="flex justify-start  flex-row mt-5 border py-5 rounded-xl border-[#EEF3FF] hover:shadow-[0_4px_15px_rgba(37,99,235,0.1)] transition duration-400">
-            <ul className="md:w-1/5  text-center flex flex-col flex-start px-2">
-              <li className="text-blue-600 font-extrabold text-xl md:text-4xl">
-                35
-              </li>
-              <li className="text-black/80 text-sm">Locomotives</li>
-            </ul>
-            <div className="w-full text-xl border-black/20 pl-5">
-              <h6 className="font-extrabold text-black/80">
-                Efficiency on Rails
-              </h6>
-              <p className="text-black/80 text-sm flex ">
-                6 x Koncar 18 x Siemens Smarton 80 & 81 7 x Diesel 07, 05 & 44
-              </p>
-              <p className="text-black/80 text-sm flex ">
-                4 x маневрени 05 & 742
-              </p>
-            </div>
-          </article>
-          <article className="flex justify-start flex-row mt-5 border py-5 rounded-xl border-[#EEF3FF] hover:shadow-[0_4px_15px_rgba(37,99,235,0.1)] transition duration-400">
-            <ul className="md:w-1/5  text-center flex flex-col flex-start  px-2">
-              <li className="text-blue-600 font-extrabold text-xl md:text-4xl">
-                805
-              </li>
-              <li className="text-black/80 text-sm">WAGONS</li>
-            </ul>
-            <div className="w-full text-xl border-black/20 pl-5">
-              <h6 className="font-extrabold text-black/80">
-                Flexibility for every cargo type
-              </h6>
-              <p className="text-black/80 text-sm flex ">
-                261 x EA 74 x SMMPS 143 x цистерни 47 x интермодални
-              </p>
-              <p className="text-black/80 text-sm flex ">
-                46 x автомобиловозни вагона
-              </p>
-            </div>
-          </article>
-          <article className="flex justify-start items-center flex-row mt-5 border py-5 rounded-xl border-[#EEF3FF] hover:shadow-[0_4px_15px_rgba(37,99,235,0.1)] transition duration-400">
-            <ul className="md:w-1/5  text-center flex flex-col flex-start  px-2">
-              <li className="text-blue-600 font-extrabold text-xl md:text-4xl">
-                3
-              </li>
-              <li className="text-black/80 text-sm">International licenses</li>
-            </ul>
-            <div className="w-full text-xl border-black/20 pl-5">
-              <h6 className="font-extrabold text-black/80">
-                Global reach and operational security
-              </h6>
-              <p className="text-black/80 text-sm flex ">
-                Freight transport licenses in Bulgaria, Serbia, and Turkey
-                provide seamless <br />
-                access to key regional markets.
-              </p>
-            </div>
-          </article>
-          <article className="flex justify-start items-center flex-row mt-5 border py-5 rounded-xl border-[#EEF3FF] hover:shadow-[0_4px_15px_rgba(37,99,235,0.1)] transition duration-400">
-            <ul className="md:w-1/5  text-center flex flex-col flex-start  px-2">
-              <li className="text-blue-600 font-extrabold text-xl md:text-4xl">
-                2
-              </li>
-              <li className="text-black/80 text-sm">Intermodal terminals</li>
-            </ul>
-            <div className="w-full text-xl border-black/20 pl-5">
-              <h6 className="font-extrabold text-black/80">
-                Strategically positioned
-              </h6>
-              <p className="text-black/80 text-sm flex ">
-                Located in Bulgaria and Turkey, our terminals significantly
-                optimize transit times.
-              </p>
-            </div>
-          </article>
-        </div>
-        {/* Right side */}
-        <div className="bg-[#EEF3FF] w-full h-full flex flex-col md:w-full md:flex md:flex-col rounded-xl py-5 md:py-5 px-3 md:px-5 gap-5 lg:w-1/2 ">
-          <div className="flex flex-col md:flex-row items-stretch gap-5">
-            <div className="hidden md:flex md:w-1/2 gap-2 px-4 pb-10 pt-3 bg-blue-600 rounded-xl">
-              <CheckCircleIcon sx={{ color: "white" }} />
-              <div className="flex flex-col gap-7">
-                <p className="text-white">
-                  We provide reliable, high-quality service covering strategic
-                  destinations and major trade routes across Europe and Asia.
-                  Contact us for comprehensive logistics solutions combining
-                  cost-efficiency, sustainability, and tailored operations.
-                </p>
-              </div>
-            </div>
-            <div className="relative w-full bg-white md:w-1/2 rounded-xl">
-              <p className="absolute inset-1 text-center">
-                Total transports completed (2021 - 2025)
-              </p>
-              <FinancialResults />
-            </div>
-          </div>
-          <div className="hidden md:hidden lg:flex lg:gap-3 lg:flex-wrap ">
-            <div className="flex items-center gap-1 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
+            multiple strategic terminals with international licensing.
+          </Typography>
+          {/* Cards */}
+          <Box sx={{ mt: 3, display: "flex", flexDirection: "column", gap: 3 }}>
+            <Box
+              sx={{
+                border: "1px solid #E5E7EB",
+                borderRadius: "12px",
+                p: 2.5,
+                display: "flex",
+                flexDirection: { xs: "column", md: "column", lg: "row" },
+                gap: 3,
+                alignItems: "center",
+                width: "100%",
+                transition: "box-shadow 0.3s ease",
+                "&:hover": {
+                  boxShadow: "0 4px 15px rgba(38, 93, 251, 0.18)",
+                },
+              }}
+            >
+              <Box
                 sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  minWidth: "120px",
                 }}
-              />
-              <p className="text-blue-600 text-sm">Cost Efficiency</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">High Capacity</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">Cost optimisation</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">Eco Solutions</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">Route Planning</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">Terminals in BG & TR</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckIcon
-                sx={{
-                  color: "#2862FF",
-                  fontSize: "15px",
-                  border: "1px",
-                  borderStyle: "solid",
-                  borderRadius: "20px",
-                }}
-              />
-              <p className="text-blue-600 text-sm">Terminals in BG & TR</p>
-            </div>
-          </div>
-          <div className="w-full md:w-full flex-col flex gap-5 lg:flex-row ">
-            <div className="w-full md:w-full lg:w-[450px]">
-              <div className="bg-white flex flex-col w-full rounded-xl px-10 py-2">
-                <div>
-                  <p className="font-semibold text-slate-90">• 2 Terminals</p>
-                  <p className="mt-1 text-slate-700/90">Zlatitrap, Bulgaria</p>
-                  <p className="mt-1 text-slate-700/90">Çatalca, Turkey</p>
-                </div>
-                <div className="mt-5">
-                  <p className="font-semibold text-slate-90">
-                    • Freight rail license
-                  </p>
-                  <p className="mt-1 text-slate-700/90">
-                    Freight transport in Bulgaria and Serbia.
-                  </p>
-                </div>
-                <div className="mt-5">
-                  <p className="font-semibold text-slate-90">
-                    • Passenger rail license
-                  </p>
-                  <p className="mt-1 text-slate-700/90">
-                    The first private rail company to obtain a passenger
-                    transport license in Bulgaria.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="">
-              <button className="bg-blue-600 text-white rounded-3xl w-full py-3 mb-5">
-                <Link
-                  href="/contacts"
-                  className="bg-blue-600 text-white font-bold"
+              >
+                <Box
+                  component="span"
+                  sx={{ fontWeight: 700, fontSize: "28px", color: "#265DFB" }}
                 >
-                  Contact Us
-                </Link>
-              </button>
-              <Image
-                src="/railTransport-image.png"
-                alt="Rail Transport"
-                className="rounded-xl w-full h-[190px] md:w-full lg:w-full"
-                width={400}
-                height={300}
+                  35
+                </Box>
+                <Box component="span" sx={{ opacity: 0.8 }}>
+                  Locomotives
+                </Box>
+              </Box>
+              <Box>
+                <Typography sx={{ fontWeight: 700 }}>
+                  Efficiency on Rails
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  6 x Koncar 18 x Siemens Smarton 80 & 81 7 x Diesel 07, 05 & 44
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  4 x маневрени 05 & 742
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #E5E7EB",
+                borderRadius: "12px",
+                p: 2.5,
+                display: "flex",
+                flexDirection: { xs: "column", md: "column", lg: "row" },
+                gap: 3,
+                alignItems: "center",
+                width: "100%",
+                transition: "box-shadow 0.3s ease",
+                "&:hover": {
+                  boxShadow: "0 4px 15px rgba(38, 93, 251, 0.18)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  minWidth: "120px",
+                }}
+              >
+                <Box
+                  component="span"
+                  sx={{ fontWeight: 700, fontSize: "28px", color: "#265DFB" }}
+                >
+                  805
+                </Box>
+                <Box component="span" sx={{ opacity: 0.8 }}>
+                  Rail Wagons
+                </Box>
+              </Box>
+              <Box>
+                <Typography sx={{ fontWeight: 700 }}>
+                  Flexibility for Any Cargo Type
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  261 x EA 74 x SMMPS 143 x цистерни 47 x интермодални
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  46 x автомобиловозни вагона
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #E5E7EB",
+                borderRadius: "12px",
+                p: 2.5,
+                display: "flex",
+                flexDirection: { xs: "column", md: "column", lg: "row" },
+                gap: 3,
+                alignItems: "center",
+                width: "100%",
+                transition: "box-shadow 0.3s ease",
+                "&:hover": {
+                  boxShadow: "0 4px 15px rgba(38, 93, 251, 0.18)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  minWidth: "120px",
+                }}
+              >
+                <Box
+                  component="span"
+                  sx={{ fontWeight: 700, fontSize: "28px", color: "#265DFB" }}
+                >
+                  3
+                </Box>
+                <Box component="span" sx={{ opacity: 0.8 }}>
+                  International
+                </Box>
+                <Box component="span">Licenses</Box>
+              </Box>
+              <Box>
+                <Typography sx={{ fontWeight: 700 }}>
+                  Global Reach & Operational Security
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  Freight transport licenses in Bulgaria, Serbia, and Turkey
+                  provide seamless
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  access to key regional markets.
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #E5E7EB",
+                borderRadius: "12px",
+                p: 2.5,
+                display: "flex",
+                flexDirection: { xs: "column", md: "column", lg: "row" },
+                gap: 3,
+                alignItems: "center",
+                width: "100%",
+                transition: "box-shadow 0.3s ease",
+                "&:hover": {
+                  boxShadow: "0 4px 15px rgba(38, 93, 251, 0.18)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  minWidth: "120px",
+                }}
+              >
+                <Box
+                  component="span"
+                  sx={{ fontWeight: 700, fontSize: "28px", color: "#265DFB" }}
+                >
+                  2
+                </Box>
+                <Box component="span" sx={{ opacity: 0.8 }}>
+                  Intermodal
+                </Box>
+                <Box component="span">Terminals</Box>
+              </Box>
+              <Box>
+                <Typography sx={{ fontWeight: 700 }}>
+                  Strategically Positioned
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  Located in Bulgaria and Turkey, our terminals significantly
+                  optimize transit
+                </Typography>
+                <Typography sx={{ opacity: 0.8, fontSize: "15px" }}>
+                  times.
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+
+        {/* Right Side */}
+
+        <Box
+          sx={{
+            width: { xs: "100%", md: "50%" },
+            background: "#EEF3FF",
+            borderRadius: "16px",
+            p: 2.5,
+            height: "fit-content",
+          }}
+        >
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: "stretch",
+              gap: 2,
+            }}
+          >
+            {/* Blue information card */}
+            <Box
+              sx={{
+                background: "#2962FF",
+                flex: 1,
+                minWidth: 0,
+                display: "flex",
+                alignItems: "flex-start",
+                borderRadius: "16px",
+                p: 2.5,
+                pb: 10,
+              }}
+            >
+              <CheckIcon
+                sx={{
+                  color: "#2962FF",
+                  fontSize: "20px",
+                  background: "#fff",
+                  borderRadius: "50%",
+                  mt: 0.5,
+                  flexShrink: 0,
+                }}
               />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+
+              <Typography
+                sx={{
+                  color: "#fff",
+                  ml: 2,
+                  fontSize: "15px",
+                  lineHeight: 1.5,
+                }}
+              >
+                We provide reliable, high-quality service covering strategic
+                destinations and major trade routes across Europe and Asia.
+                Contact us for comprehensive logistics solutions combining
+                cost-efficiency, sustainability, and tailored operations.
+              </Typography>
+            </Box>
+
+            {/* Revenue chart card */}
+            <Box
+              sx={{
+                background: "#fff",
+                borderRadius: "16px",
+                flex: 1,
+                minWidth: 0,
+                p: 2,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Typography sx={{}}>Annual Revenue (2021 - 2025)</Typography>
+              <FinancialResults />
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              mt: 2,
+              display: { xs: "none", md: "flex" },
+              flexWrap: "wrap",
+              gap: 2,
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Cost Efficiency
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  High Capacity
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Eco Solutions
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Route Planning
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Terminals in BG & TR
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Freight Rail License
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                border: "1px solid #DCE5F5",
+                borderRadius: "15px",
+                p: 0.75,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "fit-content",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
+              >
+                <CheckIcon
+                  sx={{
+                    border: "1px solid #2962FF",
+                    color: "#2962FF",
+                    fontSize: "14px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography sx={{ color: "#2962FF", fontSize: "13px" }}>
+                  Express Deliveries
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+          {/* Bottom */}
+          <Box
+            sx={{
+              mt: 2,
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              gap: 3,
+            }}
+          >
+            <Box
+              sx={{
+                backgroundColor: "#FFFFFF",
+                borderRadius: "15px",
+                width: { xs: "100%", md: "60%" },
+                p: 2,
+              }}
+            >
+              <Box
+                component="ul"
+                sx={{
+                  pl: 2,
+                  m: 0,
+                  "& li": {
+                    mb: 1.5,
+                  },
+                }}
+              >
+                <Box component="li">
+                  <Typography sx={{ fontWeight: 700 }}>Terminals</Typography>
+                  <Typography sx={{ opacity: 0.8 }}>
+                    Zlatitrap, Bulgaria Chataldja, Turkey
+                  </Typography>
+                </Box>
+              </Box>
+              <Box
+                component="ul"
+                sx={{
+                  pl: 2,
+                  m: 0,
+                  "& li": {
+                    mb: 1.5,
+                  },
+                }}
+              >
+                <Box component="li">
+                  <Typography sx={{ fontWeight: 700 }}>
+                    Rail Freight License
+                  </Typography>
+                  <Typography sx={{ opacity: 0.8 }}>
+                    Fully licensed for freight transportation across Bulgaria
+                    and Serbia.
+                  </Typography>
+                </Box>
+              </Box>
+              <Box
+                component="ul"
+                sx={{
+                  pl: 2,
+                  m: 0,
+                  "& li": {
+                    mb: 1.5,
+                  },
+                }}
+              >
+                <Box component="li">
+                  <Typography sx={{ fontWeight: 700 }}>
+                    Passenger Rail License
+                  </Typography>
+                  <Typography sx={{ opacity: 0.8 }}>
+                    The first private rail company licensed for passenger
+                    transport in Bulgaria.
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+            {/* Contact & Picture */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                width: { xs: "100%", md: "50%" },
+              }}
+            >
+              <Button
+                variant="contained"
+                sx={{
+                  backgroundColor: "#2962FF",
+                  fontWeight: 700,
+                  borderRadius: "15px",
+                  width: { xs: "100%", md: "100%" },
+                }}
+              >
+                Contact Us
+              </Button>
+              <Box
+                component="img"
+                src={railTransport.src}
+                alt="Rail Transport"
+                sx={{ width: "100%", borderRadius: "15px" }}
+              ></Box>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 }
 

@@ -8,7 +8,6 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { questionsAboutTheProcess } from "../data/questionsAboutTheProcess";
 import Image from "next/image";
-
 import deskLaptops from "../public/career/deskLaptops.png";
 import officeHall from "../public/career/officeHall.png";
 import nextOffice from "../public/career/nextOffice.png";
