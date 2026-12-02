@@ -17,45 +17,6 @@ import togetherHall from "../public/career/togetherHall.png";
 import nextDesk from "../public/career/nextDesk.png";
 
 function QuestionsAboutTheProcess() {
-  const images = [
-    {
-      id: 1,
-      src: deskLaptops,
-      alt: "Desk with laptops",
-      span: 1,
-    },
-    {
-      id: 2,
-      src: nextOffice,
-      alt: "Next office",
-      span: 1,
-    },
-    {
-      id: 3,
-      src: officeHall,
-      alt: "Office hall",
-      span: 2,
-    },
-    {
-      id: 4,
-      src: nextColors,
-      alt: "Next colors",
-      span: 1,
-    },
-    {
-      id: 5,
-      src: togetherHall,
-      alt: "Together hall",
-      span: 1,
-    },
-    {
-      id: 6,
-      src: nextDesk,
-      alt: "Next desk",
-      span: 1,
-    },
-  ];
-
   return (
     <Box
       component="section"
@@ -72,8 +33,8 @@ function QuestionsAboutTheProcess() {
           width: "100%",
           mx: "auto",
           mt: { xs: 5, md: "10rem" },
-          boxSizing: "border-box",
           px: { xs: 2, md: "2rem" },
+          boxSizing: "border-box",
         }}
       >
         {/* Heading */}
@@ -170,51 +131,96 @@ function QuestionsAboutTheProcess() {
         </Box>
 
         {/* Office Gallery */}
+
         <Box
           sx={{
             display: "grid",
             gridTemplateColumns: {
               xs: "1fr",
               sm: "repeat(2, minmax(0, 1fr))",
-              lg: "repeat(4, minmax(0, 1fr))",
+              md: "repeat(4, minmax(0, 1fr))",
             },
-            gridAutoRows: {
-              xs: "220px",
-              sm: "220px",
-              lg: "230px",
+            gridTemplateRows: {
+              md: "290px 290px",
             },
             gap: 2,
-            mt: 5,
-            width: "100%",
+            mt: 4,
           }}
         >
-          {images.map((image) => (
-            <Box
-              key={image.id}
-              sx={{
-                position: "relative",
-                gridColumn: {
-                  xs: "span 1",
-                  sm: image.span === 2 ? "span 2" : "span 1",
-                  lg: `span ${image.span}`,
-                },
-                minWidth: 0,
-                minHeight: 0,
-                overflow: "hidden",
-                borderRadius: "14px",
+          <Box>
+            <Image
+              src={nextOffice}
+              alt="Next office"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
               }}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                style={{
-                  objectFit: "cover",
-                }}
-              />
-            </Box>
-          ))}
+            />
+          </Box>
+
+          <Box>
+            <Image
+              src={deskLaptops}
+              alt="Desk with laptops"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
+              }}
+            />
+          </Box>
+
+          <Box sx={{ gridColumn: { md: "span 2" } }}>
+            <Image
+              src={nextColors}
+              alt="Next colors"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
+              }}
+            />
+          </Box>
+          <Box sx={{ gridColumn: { md: "span 2" } }}>
+            <Image
+              src={officeHall}
+              alt="Office hall"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
+              }}
+            />
+          </Box>
+          <Box>
+            <Image
+              src={nextDesk}
+              alt="Next desk"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
+              }}
+            />
+          </Box>
+          <Box>
+            <Image
+              src={togetherHall}
+              alt="Together hall"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: "16px",
+              }}
+            />
+          </Box>
         </Box>
       </Box>
     </Box>

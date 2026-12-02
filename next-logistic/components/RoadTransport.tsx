@@ -1,27 +1,54 @@
+"use client"
+
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import FinancialResults from "./charts/FinancialResults";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
-import { Box, Typography, Divider, Card } from "@mui/material";
+import { Box, Typography, Divider, Card, Button } from "@mui/material";
 import { landTransportCards } from "@/data/landTransportCards";
 import Image from "next/image";
 import Link from "next/link";
 
 function RoadTransport() {
+  const features = [
+    "Cost Optimizations",
+    "Modern Fleet",
+    "Sustainability",
+    "Planning",
+    "Security",
+    "Express Delivery",
+    "Monitoring",
+    "Technology and innovation",
+  ];
+
   return (
-    <Box className="bg-white min-h-screen">
+    <Box
+      sx={{
+        backgroundColor: "white",
+        minHeight: "100vh",
+      }}
+    >
       <Box
         sx={{
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
-          gap: { md: 5 },
-          px: { xs: 1, md: 15 },
+          gap: { xs: 3, md: 5 },
+          px: { xs: 2, md: 15 },
           maxWidth: "1800px",
-          margin: "0 auto",
+          width: "100%",
+          mx: "auto",
           mt: { xs: 2, md: 5 },
+          boxSizing: "border-box",
+          alignItems: "stretch",
         }}
       >
-        {/* Left */}
-        <Box sx={{ backgroundColor: "#EEF3FF", borderRadius: 3, p: 3 }}>
+        {/* LEFT SIDE */}
+        <Box
+          sx={{
+            width: { xs: "100%", md: "50%" },
+            borderRadius: 3,
+            p: { xs: 1, md: 3 },
+          }}
+        >
           <Box>
             <Typography
               sx={{
@@ -34,8 +61,13 @@ function RoadTransport() {
             >
               Land Transport
             </Typography>
+
             <Divider
-              sx={{ borderColor: "#265DFB", borderWidth: "1px", width: "50px" }}
+              sx={{
+                borderColor: "#265DFB",
+                borderWidth: "1px",
+                width: "50px",
+              }}
             />
           </Box>
 
@@ -44,201 +76,288 @@ function RoadTransport() {
               sx={{
                 color: "#265DFB",
                 fontWeight: "bold",
-                gap: 1,
                 display: "flex",
                 alignItems: "center",
+                gap: 1,
                 fontSize: { xs: "0.875rem", md: "2rem" },
               }}
             >
-              <Typography
-                component="span"
-                sx={{
-                  color: "black",
-                  fontWeight: "bold",
-                  fontSize: { xs: "0.875rem", md: "2rem" },
-                }}
-              >
+              <Box component="span" sx={{ color: "black" }}>
                 Types of
-              </Typography>
+              </Box>
               transport vehicle
             </Typography>
-            <Typography sx={{ color: "gray" }}>
+
+            <Typography sx={{ color: "gray", lineHeight: 1.7 }}>
               Next Logistic is part of the largest transport group in the
               Balkans, providing dependable road transport solutions for large
               manufacturers and key sectors across Europe.
             </Typography>
           </Box>
-          <Box sx={{ width: "100%", margin: "0 auto", mt: { xs: 2, md: 5 } }}>
-            {landTransportCards.map((card) => {
-              return (
-                <Card
-                  key={card.id}
+
+          {/* Transport Cards */}
+          <Box sx={{ width: "100%", mx: "auto", mt: { xs: 2, md: 5 } }}>
+            {landTransportCards.map((card) => (
+              <Card
+                key={card.id}
+                sx={{
+                  mb: 2,
+                  p: 3,
+                  width: "100%",
+                  border: "1px solid #265bfb30",
+                  borderRadius: 3,
+                  boxShadow: "none",
+                  display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
+                  alignItems: "center",
+                  gap: 3,
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    boxShadow: "0 4px 15px rgba(38, 91, 251, 0.08)",
+                  },
+                }}
+              >
+                <Box
                   sx={{
-                    mb: 2,
-                    p: 3,
-                    width: "100%",
-                    border: "1px solid #265bfb30",
-                    borderRadius: 3,
                     display: "flex",
                     flexDirection: { xs: "column", sm: "row" },
-                    alignItems: "center",
                     gap: 3,
-                    transition: "all 0.3s ease",
-                    "&:hover": {
-                      boxShadow: "0 4px 15px rgba(38, 91, 251, 0.08)",
-                    },
+                    alignItems: "center",
+                    width: "100%",
                   }}
                 >
                   <Box
                     sx={{
+                      width: "120px",
+                      flexShrink: 0,
+                      textAlign: "center",
                       display: "flex",
-                      flexDirection: { xs: "column", sm: "row" },
-                      gap: 3,
+                      flexDirection: { xs: "row", sm: "column" },
                       alignItems: "center",
-                      width: "100%",
+                      gap: 1,
                     }}
                   >
-                    <Box
+                    <Typography
+                      variant="h6"
                       sx={{
-                        width: "120px",
-                        flexShrink: 0,
-                        textAlign: "center",
-                        display: "flex",
-                        flexDirection: { xs: "row", sm: "column" },
-                        alignItems: "center",
-                        gap: 1,
+                        fontWeight: "bold",
+                        color: "#265DFB",
+                        fontSize: { xs: "1rem", md: "1.5rem" },
                       }}
                     >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontWeight: "bold",
-                          color: "#265DFB",
-                          fontSize: { xs: "1rem", md: "1.5rem" },
-                        }}
-                      >
-                        {card.amount}
-                      </Typography>
-                      <Typography>{card.vehicles}</Typography>
-                    </Box>
-                    <Box sx={{ width: "40%" }}>
-                      <Typography
-                        variant="h6"
-                        sx={{ fontWeight: "bold", fontSize: "15px" }}
-                      >
-                        {card.title}
-                      </Typography>
-                      <Typography sx={{ color: "gray" }}>
-                        {card.description}
-                      </Typography>
-                    </Box>
+                      {card.amount}
+                    </Typography>
+
+                    <Typography>{card.vehicles}</Typography>
                   </Box>
-                </Card>
-              );
-            })}
+
+                  <Box sx={{ width: "100%" }}>
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: "bold", fontSize: "15px" }}
+                    >
+                      {card.title}
+                    </Typography>
+
+                    <Typography sx={{ color: "gray" }}>
+                      {card.description}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Card>
+            ))}
           </Box>
         </Box>
-        {/* Right side */}
-        <div className="bg-[#EEF3FF] w-full flex flex-col md:flex-col md:w-1/2 md:flex rounded-xl md:py-10 md:px-5 gap-5">
-          <div className="flex items-start gap-5">
-            <div className="hidden md:flex md:w-1/2 gap-2 px-5 pb-20 pt-10 bg-blue-600 rounded-xl">
-              <CheckCircleIcon sx={{ color: "white" }} />
-              <p className="text-white">
+
+        {/* RIGHT SIDE */}
+        <Box
+          sx={{
+            width: { xs: "100%", md: "50%" },
+            backgroundColor: "#EEF3FF",
+            borderRadius: 3,
+            p: { xs: 2, md: 3 },
+            display: "flex",
+            flexDirection: "column",
+            gap: 2.5,
+          }}
+        >
+          {/* Info Card + Chart */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: "stretch",
+              gap: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: { xs: "none", md: "flex" },
+                width: { md: "50%" },
+                gap: 1,
+                px: 2.5,
+                py: 4,
+                backgroundColor: "#2563EB",
+                borderRadius: 3,
+                color: "white",
+              }}
+            >
+              <CheckCircleIcon />
+
+              <Typography sx={{ fontSize: "15px", lineHeight: 1.6 }}>
                 Logistics services combining efficiency, innovation and
                 sustainability. With a network of trusted partners and modern
                 infrastructure, we provide solutions for key destinations and
                 routes, guaranteeing flexibility and uncompromising reliability.
-              </p>
-            </div>
-            <div className="relative w-full bg-white md:w-1/2 rounded-xl">
-              <p className="absolute inset-1 text-center">
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                position: "relative",
+                width: { xs: "100%", md: "50%" },
+                backgroundColor: "white",
+                borderRadius: 3,
+                overflow: "hidden",
+                minHeight: 280,
+              }}
+            >
+              <Typography
+                sx={{
+                  position: "absolute",
+                  top: 8,
+                  left: 0,
+                  width: "100%",
+                  textAlign: "center",
+                  fontSize: "15px",
+                  zIndex: 1,
+                }}
+              >
                 Total transports completed (2021 - 2025)
-              </p>
+              </Typography>
+
               <FinancialResults />
-            </div>
-          </div>
-          <div className="hidden md:flex gap-3 flex-wrap ">
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Cost Optimizations</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Modern Fleet</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Sustainability</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Planning</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Security</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Express Delivery</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Monitoring</p>
-            </div>
-            <div className="flex  items-center gap-2 border border-blue-600/50 rounded-full p-1">
-              <CheckCircleIcon sx={{ color: "#2862FF" }} />
-              <p className="text-blue-600 text-sm">Technology and innovation</p>
-            </div>
-          </div>
-          <div className="w-full flex gap-5 items-stretch">
-            <div className="w-full md:w-1/2">
-              <div className="bg-white flex flex-col items-center w-full  rounded-xl px-5 py-10">
-                <p className="text-black/80">
+            </Box>
+          </Box>
+
+          {/* Features */}
+          <Box
+            sx={{
+              display: { xs: "none", md: "flex" },
+              flexWrap: "wrap",
+              gap: 1.5,
+            }}
+          >
+            {features.map((feature) => (
+              <Box
+                key={feature}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1,
+                  border: "1px solid #265DFB80",
+                  borderRadius: "50px",
+                  px: 1.5,
+                  py: 0.5,
+                }}
+              >
+                <CheckCircleIcon sx={{ color: "#2862FF", fontSize: 20 }} />
+
+                <Typography sx={{ color: "#2563EB", fontSize: "13px" }}>
+                  {feature}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+
+          {/* Statistics + Truck Image */}
+          <Box
+            sx={{
+              display: "flex",
+              gap: 2,
+              alignItems: "stretch",
+            }}
+          >
+            <Box sx={{ width: { xs: "100%", md: "50%" } }}>
+              <Box
+                sx={{
+                  backgroundColor: "white",
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: 3,
+                  px: 2.5,
+                  py: 4,
+                  gap: 2,
+                  height: "calc(100% - 48px)",
+                  boxSizing: "border-box",
+                }}
+              >
+                <Typography sx={{ color: "#334155", lineHeight: 1.6 }}>
                   96% of our transports are FTL, which guarantees speed and
                   security, while 4% are LTL, providing flexibility for smaller
                   volumes.
-                </p>
-                <div className="items-center">
-                  <ArrowUpwardIcon
-                    sx={{ color: "#2862FF", fontSize: "35px" }}
-                  />
-                  <span className="font-bold text-2xl">+96%</span>
-                </div>
-                <div className="items-center">
-                  <ArrowUpwardIcon
-                    sx={{ color: "#2862FF", fontSize: "35px" }}
-                  />
-                  <span className="font-bold text-2xl">+4%</span>
-                </div>
-              </div>
-              <button className="bg-blue-600 text-white rounded-2xl w-full py-3 mt-2">
-                <Link
-                  href="/contacts"
-                  className="bg-blue-600 text-white font-bold"
-                >
-                  Contact Us
-                </Link>
-              </button>
-            </div>
+                </Typography>
 
-            <div className="hidden md:flex md:w-1/2">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <ArrowUpwardIcon sx={{ color: "#2862FF", fontSize: 35 }} />
+                  <Typography sx={{ fontWeight: "bold", fontSize: 24 }}>
+                    +96%
+                  </Typography>
+                </Box>
+
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <ArrowUpwardIcon sx={{ color: "#2862FF", fontSize: 35 }} />
+                  <Typography sx={{ fontWeight: "bold", fontSize: 24 }}>
+                    +4%
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Button
+                component={Link}
+                href="/contacts"
+                variant="contained"
+                fullWidth
+                sx={{
+                  mt: 1.5,
+                  py: 1.5,
+                  borderRadius: 3,
+                  backgroundColor: "#2563EB",
+                  fontWeight: "bold",
+                  textTransform: "none",
+                  "&:hover": {
+                    backgroundColor: "#1D4ED8",
+                  },
+                }}
+              >
+                Contact Us
+              </Button>
+            </Box>
+
+            <Box
+              sx={{
+                display: { xs: "none", md: "flex" },
+                width: "50%",
+                position: "relative",
+                minHeight: 280,
+              }}
+            >
               <Image
                 src="/next-truck-road-transport.png"
                 alt="Road Transport"
-                className="rounded-xl"
-                width={500}
-                height={300}
+                fill
+                sizes="(max-width: 900px) 0px, 50vw"
+                style={{
+                  objectFit: "cover",
+                  borderRadius: "12px",
+                }}
               />
-            </div>
-          </div>
-        </div>
+            </Box>
+          </Box>
+        </Box>
       </Box>
     </Box>
   );
 }
 
 export default RoadTransport;
-
-// hover:bg-blue-100/20
-//          transition-all duration-400"
