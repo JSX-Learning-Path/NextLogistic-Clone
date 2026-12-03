@@ -1,6 +1,5 @@
-"use client"
-
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+"use client";
+import CheckIcon from "@mui/icons-material/Check";
 import FinancialResults from "./charts/FinancialResults";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import { Box, Typography, Divider, Card, Button } from "@mui/material";
@@ -8,18 +7,18 @@ import { landTransportCards } from "@/data/landTransportCards";
 import Image from "next/image";
 import Link from "next/link";
 
-function RoadTransport() {
-  const features = [
-    "Cost Optimizations",
-    "Modern Fleet",
-    "Sustainability",
-    "Planning",
-    "Security",
-    "Express Delivery",
-    "Monitoring",
-    "Technology and innovation",
-  ];
+const features = [
+  "Cost Optimizations",
+  "Modern Fleet",
+  "Sustainability",
+  "Planning",
+  "Security",
+  "Express Delivery",
+  "Monitoring",
+  "Technology and innovation",
+];
 
+function RoadTransport() {
   return (
     <Box
       sx={{
@@ -202,7 +201,7 @@ function RoadTransport() {
                 color: "white",
               }}
             >
-              <CheckCircleIcon />
+              <CheckIcon />
 
               <Typography sx={{ fontSize: "15px", lineHeight: 1.6 }}>
                 Logistics services combining efficiency, innovation and
@@ -261,7 +260,14 @@ function RoadTransport() {
                   py: 0.5,
                 }}
               >
-                <CheckCircleIcon sx={{ color: "#2862FF", fontSize: 20 }} />
+                <CheckIcon
+                  sx={{
+                    color: "#2862FF",
+                    fontSize: 15,
+                    border: "1px solid #2862FF",
+                    borderRadius: "50%",
+                  }}
+                />
 
                 <Typography sx={{ color: "#2563EB", fontSize: "13px" }}>
                   {feature}
